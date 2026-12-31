@@ -74,7 +74,8 @@ jobs:
           nix --version
           test -z "${NIX_REMOTE:-}"
           nix eval --expr '1 + 1'
-          nix build --no-link --impure --expr 'derivation { name = "smoke"; system = builtins.currentSystem; builder = "/bin/sh"; args = [ "-c" "echo ok > $out" ]; }'
+          OUT=$(nix build --no-link --print-out-paths --impure --expr 'derivation { name = "smoke"; system = builtins.currentSystem; builder = "/bin/sh"; args = [ "-c" "echo ok > $out" ]; }')
+          test "$(cat "$OUT")" = "ok"
           curl --version | head -n 1
           rg --version | head -n 1
           fd --version
