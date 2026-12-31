@@ -19,10 +19,25 @@ RUN apk add --no-cache \
   npm \
   bash \
   git \
+  jujutsu \
+  nix \
   curl \
   ripgrep \
   fd \
   ca-certificates
+
+# Configure Nix for single-user mode inside an unprivileged container
+RUN rm -f /etc/profile.d/nix-remote.sh \
+ && mkdir -p /etc/nix /nix \
+ && printf '%s\n' \
+    'build-users-group =' \
+    'sandbox = false' \
+    'filter-syscalls = false' \
+    'experimental-features = nix-command flakes' \
+    > /etc/nix/nix.conf \
+ && chown ${USER_NAME}:${USER_NAME} /nix \
+ && chmod 1777 /nix
+ENV NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 
 # Set user/group and workdir
 USER ${USER_NAME}:${USER_NAME}

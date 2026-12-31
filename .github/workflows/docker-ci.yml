@@ -67,11 +67,16 @@ jobs:
           fi
 
           echo "Checking bundled tools..."
-          docker run --rm --entrypoint bash pi-pod:ci-test -c '
-            set -e
-            git --version
-            curl --version | head -n 1
-            rg --version | head -n 1
-            fd --version
-            npm --version
-          '
+          docker run --rm -i --entrypoint bash pi-pod:ci-test -l <<'EOF'
+          set -e
+          git --version
+          jj --version
+          nix --version
+          test -z "${NIX_REMOTE:-}"
+          nix eval --expr '1 + 1'
+          nix build --no-link --impure --expr 'derivation { name = "smoke"; system = builtins.currentSystem; builder = "/bin/sh"; args = [ "-c" "echo ok > $out" ]; }'
+          curl --version | head -n 1
+          rg --version | head -n 1
+          fd --version
+          npm --version
+          EOF
