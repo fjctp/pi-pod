@@ -26,18 +26,12 @@ RUN apk add --no-cache \
   fd \
   ca-certificates
 
-# Configure Nix for single-user mode inside an unprivileged container
+# Minimal Nix setup for evaluation only (nix eval, nix flake show, nix flake check --no-build).
+# Note: derivation builds (nix build, nix shell, plain nix flake check) are not supported
+# without a writable /nix store and sandbox = false.
 RUN rm -f /etc/profile.d/nix-remote.sh \
- && mkdir -p /etc/nix /nix/store /nix/var/nix \
- && printf '%s\n' \
-    'build-users-group =' \
-    'sandbox = false' \
-    'filter-syscalls = false' \
-    'experimental-features = nix-command flakes' \
-    > /etc/nix/nix.conf \
- && chown -R ${USER_NAME}:${USER_NAME} /nix \
- && chmod 1777 /nix /nix/store /nix/var /nix/var/nix
-ENV NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+ && mkdir -p /etc/nix \
+ && echo 'experimental-features = nix-command flakes' > /etc/nix/nix.conf
 
 # Set user/group and workdir
 USER ${USER_NAME}:${USER_NAME}

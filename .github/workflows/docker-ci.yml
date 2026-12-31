@@ -73,9 +73,11 @@ jobs:
           jj --version
           nix --version
           test -z "${NIX_REMOTE:-}"
-          nix eval --expr '1 + 1'
-          OUT=$(nix build --no-link --print-out-paths --impure --expr 'derivation { name = "smoke"; system = builtins.currentSystem; builder = "/bin/sh"; args = [ "-c" "echo ok > $out" ]; }')
-          test "$(cat "$OUT")" = "ok"
+          test "$(nix eval --expr '1 + 1')" = "2"
+          mkdir -p /tmp/test-flake
+          printf '{ outputs = _: { val = 42; }; }\n' > /tmp/test-flake/flake.nix
+          test "$(nix eval --no-write-lock-file path:/tmp/test-flake#val)" = "42"
+          rm -rf /tmp/test-flake
           curl --version | head -n 1
           rg --version | head -n 1
           fd --version
