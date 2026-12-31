@@ -1,4 +1,4 @@
-FROM docker.io/oven/bun:1.3.13-alpine
+FROM docker.io/oven/bun:1.5.0-alpine
 
 # Use default user: bun:bun (1000:1000).
 ARG USER_NAME=bun
