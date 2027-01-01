@@ -32,3 +32,4 @@ Minimal tools are included in the image:
 - **curl** — HTTP client
 - **ripgrep** — Fast text search
 - **fd** — Fast file finder
+- **nix** — Nix CLI with flakes enabled (evaluation only)
