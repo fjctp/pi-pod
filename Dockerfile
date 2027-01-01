@@ -19,6 +19,7 @@ RUN apk add --no-cache \
   npm \
   bash \
   git \
+  jujutsu \
   curl \
   ripgrep \
   fd \
