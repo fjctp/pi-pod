@@ -29,6 +29,7 @@ Minimal tools are included in the image:
 
 - **bash** — Shell
 - **git** — Version control
+- **jj** — Jujutsu version control (Git-compatible)
 - **curl** — HTTP client
 - **ripgrep** — Fast text search
 - **fd** — Fast file finder

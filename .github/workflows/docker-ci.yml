@@ -70,6 +70,7 @@ jobs:
           docker run --rm --entrypoint bash pi-pod:ci-test -c '
             set -e
             git --version
+            jj --version
             curl --version | head -n 1
             rg --version | head -n 1
             fd --version
