@@ -24,6 +24,14 @@ RUN apk add --no-cache \
   fd \
   ca-certificates
 
+# Install and configure Nix for evaluation only (nix eval, nix flake show, nix flake check --no-build).
+# Note: derivation builds (nix build, nix shell, plain nix flake check) are not supported
+# without a writable /nix store and sandbox = false.
+RUN apk add --no-cache nix \
+ && rm -f /etc/profile.d/nix-remote.sh \
+ && mkdir -p /etc/nix \
+ && echo 'experimental-features = nix-command flakes' > /etc/nix/nix.conf
+
 # Set user/group and workdir
 USER ${USER_NAME}:${USER_NAME}
 WORKDIR ${WORK_DIR}

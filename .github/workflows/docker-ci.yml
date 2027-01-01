@@ -75,3 +75,15 @@ jobs:
             fd --version
             npm --version
           '
+
+          echo "Checking Nix evaluation..."
+          docker run --rm -i --entrypoint bash pi-pod:ci-test -l <<'EOF'
+          set -e
+          nix --version
+          test -z "${NIX_REMOTE:-}"
+          test "$(nix eval --expr '1 + 1')" = "2"
+          mkdir -p /tmp/test-flake
+          printf '{ outputs = _: { val = 42; }; }\n' > /tmp/test-flake/flake.nix
+          test "$(nix eval --no-write-lock-file path:/tmp/test-flake#val)" = "42"
+          rm -rf /tmp/test-flake
+          EOF
